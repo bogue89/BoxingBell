@@ -59,16 +59,13 @@ struct SetupView: View {
 
                 Spacer(minLength: 0)
 
-                Label("Total \(formatTime(totalSeconds))", systemImage: "clock")
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(.secondary)
-                    .contentTransition(.numericText())
-                    .animation(.snappy, value: totalSeconds)
+                totalTime
 
                 startButton
             }
             .padding(.horizontal, 20)
-            .padding(.vertical, 12)
+            .padding(.top, 12)
+            .padding(.bottom, 20)
         }
         .adaptiveFullScreenCover(item: $session) { timer in
             SessionView(timer: timer)
@@ -85,8 +82,35 @@ struct SetupView: View {
                 .font(.system(size: 30, weight: .black, design: .rounded))
                 .tracking(2)
             Spacer()
+            Button {
+                // TODO: Present the settings screen once it exists.
+            } label: {
+                Image(systemName: "gearshape")
+                    .font(.system(size: 24, weight: .semibold))
+                    .foregroundStyle(.secondary)
+                    .frame(width: 44, height: 44)
+                    .contentShape(.rect)
+            }
+            .buttonStyle(PressableButtonStyle())
+            .accessibilityLabel("Settings")
         }
         .padding(.top, 8)
+    }
+
+    private var totalTime: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
+            Label("TOTAL", systemImage: "clock")
+                .tracking(1)
+                .foregroundStyle(.secondary)
+            Spacer()
+            Text(formatTime(totalSeconds))
+                .monospacedDigit()
+                .foregroundStyle(.white)
+                .contentTransition(.numericText())
+                .animation(.snappy, value: totalSeconds)
+        }
+        .font(.system(size: 34, weight: .bold, design: .rounded))
+        .accessibilityElement(children: .combine)
     }
 
     private var startButton: some View {

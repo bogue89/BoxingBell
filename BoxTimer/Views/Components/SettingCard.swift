@@ -19,7 +19,7 @@ struct SettingCard: View {
         HStack {
             VStack(alignment: .leading, spacing: 4) {
                 Label(title.uppercased(), systemImage: icon)
-                    .font(.caption.weight(.bold))
+                    .font(.subheadline.weight(.bold))
                     .tracking(1)
                     .foregroundStyle(tint)
                 Text(value)
@@ -34,7 +34,8 @@ struct SettingCard: View {
                 RoundButton(symbol: "plus", enabled: canPlus, action: onPlus)
             }
         }
-        .padding(18)
+        .padding(.horizontal, 18)
+        .padding(.vertical, 12)
         .background(.white.opacity(0.06), in: .rect(cornerRadius: 22))
         .overlay(
             RoundedRectangle(cornerRadius: 22)
