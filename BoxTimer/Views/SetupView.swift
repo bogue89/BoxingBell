@@ -1,6 +1,20 @@
+//
+//  SetupView.swift
+//  BoxTimer
+//
+
 import SwiftUI
+import PlatformKit
 
 struct SetupView: View {
+    @State private var soundPlayer: any SoundPlaying
+    @State private var screenAwakeKeeper: any ScreenAwakeKeeping
+
+    init(soundPlayer: some SoundPlaying, screenAwakeKeeper: some ScreenAwakeKeeping) {
+        _soundPlayer = State(initialValue: soundPlayer)
+        _screenAwakeKeeper = State(initialValue: screenAwakeKeeper)
+    }
+
     @AppStorage("rounds") private var rounds = 3
     @AppStorage("roundLength") private var roundLength = 180
     @AppStorage("restLength") private var restLength = 15
@@ -56,8 +70,9 @@ struct SetupView: View {
             .padding(.horizontal, 20)
             .padding(.vertical, 12)
         }
-        .fullScreenCover(item: $session) { timer in
+        .adaptiveFullScreenCover(item: $session) { timer in
             SessionView(timer: timer)
+                .windowMinimumFrame(width: 420, height: 700)
         }
     }
 
@@ -76,8 +91,9 @@ struct SetupView: View {
 
     private var startButton: some View {
         Button {
-            Haptics.heavy()
-            session = RoundTimer(rounds: rounds, roundLength: roundLength, restLength: restLength)
+            session = RoundTimer(rounds: rounds, roundLength: roundLength,
+                                 restLength: restLength,
+                                 soundPlayer: soundPlayer, screenAwakeKeeper: screenAwakeKeeper)
         } label: {
             Label("START", systemImage: "play.fill")
                 .font(.system(size: 22, weight: .heavy, design: .rounded))
@@ -92,80 +108,12 @@ struct SetupView: View {
                 .foregroundStyle(.white)
                 .shadow(color: Phase.fight.color.opacity(0.5), radius: 16, y: 6)
         }
-        .buttonStyle(PressableStyle())
+        .buttonStyle(PressableButtonStyle())
+        .sensoryFeedback(.impact(weight: .heavy), trigger: session?.id) { _, new in new != nil }
     }
 }
 
-extension RoundTimer: Identifiable {
-    var id: ObjectIdentifier { ObjectIdentifier(self) }
+#Preview {
+    SetupView(soundPlayer: .current, screenAwakeKeeper: .current)
+        .preferredColorScheme(.dark)
 }
-
-// MARK: - Components
-
-struct SettingCard: View {
-    let title: String
-    let icon: String
-    let tint: Color
-    let value: String
-    let onMinus: () -> Void
-    let onPlus: () -> Void
-    let canMinus: Bool
-    let canPlus: Bool
-
-    var body: some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 4) {
-                Label(title.uppercased(), systemImage: icon)
-                    .font(.caption.weight(.bold))
-                    .tracking(1)
-                    .foregroundStyle(tint)
-                Text(value)
-                    .font(.system(size: 40, weight: .bold, design: .rounded))
-                    .monospacedDigit()
-                    .contentTransition(.numericText())
-                    .animation(.snappy, value: value)
-            }
-            Spacer()
-            HStack(spacing: 12) {
-                RoundButton(symbol: "minus", enabled: canMinus, action: onMinus)
-                RoundButton(symbol: "plus", enabled: canPlus, action: onPlus)
-            }
-        }
-        .padding(18)
-        .background(.white.opacity(0.06), in: .rect(cornerRadius: 22))
-        .overlay(
-            RoundedRectangle(cornerRadius: 22)
-                .strokeBorder(.white.opacity(0.08))
-        )
-    }
-}
-
-struct RoundButton: View {
-    let symbol: String
-    let enabled: Bool
-    let action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            Image(systemName: symbol)
-                .font(.system(size: 18, weight: .bold))
-                .frame(width: 48, height: 48)
-                .background(.white.opacity(enabled ? 0.12 : 0.04), in: .circle)
-                .foregroundStyle(enabled ? .white : .white.opacity(0.25))
-        }
-        .buttonStyle(PressableStyle())
-        .disabled(!enabled)
-        .simultaneousGesture(TapGesture().onEnded { if enabled { Haptics.tap() } })
-        .buttonRepeatBehavior(.enabled)
-    }
-}
-
-struct PressableStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .scaleEffect(configuration.isPressed ? 0.94 : 1)
-            .animation(.spring(response: 0.25, dampingFraction: 0.6), value: configuration.isPressed)
-    }
-}
-
-#Preview { SetupView().preferredColorScheme(.dark) }

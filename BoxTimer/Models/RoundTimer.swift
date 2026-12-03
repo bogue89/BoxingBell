@@ -1,29 +1,11 @@
-import SwiftUI
+//
+//  RoundTimer.swift
+//  BoxTimer
+//
+
+import Foundation
 import Observation
-import AudioToolbox
-import UIKit
-
-enum Phase: Equatable {
-    case getReady, fight, rest, done
-
-    var title: String {
-        switch self {
-        case .getReady: "GET READY"
-        case .fight:    "FIGHT"
-        case .rest:     "REST"
-        case .done:     "DONE"
-        }
-    }
-
-    var color: Color {
-        switch self {
-        case .getReady: .orange
-        case .fight:    Color(red: 0.95, green: 0.22, blue: 0.25)
-        case .rest:     Color(red: 0.20, green: 0.80, blue: 0.50)
-        case .done:     Color(red: 0.30, green: 0.55, blue: 1.00)
-        }
-    }
-}
+import PlatformKit
 
 /// Drives a boxing session: get ready → (fight → rest) × rounds → done.
 /// Timing is based on wall-clock dates, so it stays accurate even if
@@ -40,12 +22,20 @@ final class RoundTimer {
     private(set) var currentRound = 1
     private(set) var remaining: TimeInterval
     private(set) var isPaused = false
+    /// Latest haptic event. Views play it with `.sensoryFeedback`.
+    private(set) var hapticEvent: HapticEvent?
 
     private var phaseEnd = Date()
     private var lastAnnouncedSecond = Int.max
     private var ticker: Timer?
+    private var hapticCount = 0
+    @ObservationIgnored private let soundPlayer: any SoundPlaying
+    @ObservationIgnored private let screenAwakeKeeper: any ScreenAwakeKeeping
 
-    init(rounds: Int, roundLength: Int, restLength: Int) {
+    init(rounds: Int, roundLength: Int, restLength: Int,
+         soundPlayer: some SoundPlaying, screenAwakeKeeper: some ScreenAwakeKeeping) {
+        self.soundPlayer = soundPlayer
+        self.screenAwakeKeeper = screenAwakeKeeper
         self.rounds = rounds
         self.roundLength = roundLength
         self.restLength = restLength
@@ -77,7 +67,7 @@ final class RoundTimer {
         phaseEnd = Date().addingTimeInterval(phaseDuration)
         remaining = phaseDuration
         isPaused = false
-        UIApplication.shared.isIdleTimerDisabled = true
+        screenAwakeKeeper.setScreenAwake(true)
         startTicker()
     }
 
@@ -91,20 +81,19 @@ final class RoundTimer {
             isPaused = true
             ticker?.invalidate()
         }
-        Haptics.tap()
+        emit(.tap)
     }
 
     func skip() {
         guard phase != .done else { return }
         advance(from: Date())
         remaining = phase == .done ? 0 : phaseDuration
-        Haptics.tap()
     }
 
     func stop() {
         ticker?.invalidate()
         ticker = nil
-        UIApplication.shared.isIdleTimerDisabled = false
+        screenAwakeKeeper.setScreenAwake(false)
     }
 
     // MARK: Engine
@@ -132,12 +121,12 @@ final class RoundTimer {
         if sec != lastAnnouncedSecond {
             lastAnnouncedSecond = sec
             if (1...3).contains(sec) && phase != .done {
-                Sound.tick()
-                Haptics.tap()
+                soundPlayer.play(.tick)
+                emit(.tap)
             }
             // Classic 10-second warning near the end of a round.
             if phase == .fight && sec == 10 && roundLength > 20 {
-                Sound.warning()
+                soundPlayer.play(.warning)
             }
         }
     }
@@ -164,11 +153,11 @@ final class RoundTimer {
 
         switch phase {
         case .fight:
-            Sound.bell(); Haptics.heavy()
+            soundPlayer.play(.bell); emit(.heavy)
         case .rest:
-            Sound.bell(); Haptics.success()
+            soundPlayer.play(.bell); emit(.success)
         case .done:
-            Sound.finish(); Haptics.success()
+            soundPlayer.play(.finish); emit(.success)
             remaining = 0
             stop()
             return
@@ -177,23 +166,15 @@ final class RoundTimer {
         }
         phaseEnd = end.addingTimeInterval(phaseDuration)
     }
+
+    // MARK: Feedback
+
+    private func emit(_ haptic: HapticFeedback) {
+        hapticCount += 1
+        hapticEvent = HapticEvent(haptic: haptic, id: hapticCount)
+    }
 }
 
-// MARK: - Feedback helpers
-
-enum Sound {
-    static func bell()    { AudioServicesPlayAlertSound(1013) }
-    static func tick()    { AudioServicesPlaySystemSound(1057) }
-    static func warning() { AudioServicesPlaySystemSound(1103) }
-    static func finish()  { AudioServicesPlayAlertSound(1025) }
-}
-
-enum Haptics {
-    static func tap()     { UIImpactFeedbackGenerator(style: .light).impactOccurred() }
-    static func heavy()   { UIImpactFeedbackGenerator(style: .heavy).impactOccurred() }
-    static func success() { UINotificationFeedbackGenerator().notificationOccurred(.success) }
-}
-
-func formatTime(_ seconds: Int) -> String {
-    String(format: "%d:%02d", seconds / 60, seconds % 60)
+extension RoundTimer: Identifiable {
+    var id: ObjectIdentifier { ObjectIdentifier(self) }
 }

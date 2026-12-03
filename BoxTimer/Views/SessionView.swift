@@ -1,4 +1,10 @@
+//
+//  SessionView.swift
+//  BoxTimer
+//
+
 import SwiftUI
+import PlatformKit
 
 struct SessionView: View {
     let timer: RoundTimer
@@ -37,7 +43,8 @@ struct SessionView: View {
         .animation(.easeInOut(duration: 0.4), value: timer.phase)
         .onAppear { timer.start() }
         .onDisappear { timer.stop() }
-        .statusBarHidden()
+        .sensoryFeedback(trigger: timer.hapticEvent) { _, event in event?.haptic.sensoryFeedback }
+        .statusBarHiddenIfAvailable()
     }
 
     // MARK: Pieces
@@ -62,7 +69,7 @@ struct SessionView: View {
                     .frame(width: 44, height: 44)
                     .background(.white.opacity(0.1), in: .circle)
             }
-            .buttonStyle(PressableStyle())
+            .buttonStyle(PressableButtonStyle())
 
             Spacer()
 
@@ -158,7 +165,7 @@ struct SessionView: View {
                     .foregroundStyle(.white)
                     .shadow(color: timer.phase.color.opacity(0.5), radius: 16, y: 6)
             }
-            .buttonStyle(PressableStyle())
+            .buttonStyle(PressableButtonStyle())
 
             Button(action: timer.skip) {
                 Image(systemName: "forward.end.fill")
@@ -167,7 +174,7 @@ struct SessionView: View {
                     .background(.white.opacity(0.1), in: .circle)
                     .foregroundStyle(.white)
             }
-            .buttonStyle(PressableStyle())
+            .buttonStyle(PressableButtonStyle())
             .frame(maxWidth: .infinity)
         }
     }
@@ -184,11 +191,12 @@ struct SessionView: View {
                 .background(Phase.done.color, in: .rect(cornerRadius: 22))
                 .foregroundStyle(.white)
         }
-        .buttonStyle(PressableStyle())
+        .buttonStyle(PressableButtonStyle())
     }
 }
 
 #Preview {
-    SessionView(timer: RoundTimer(rounds: 3, roundLength: 30, restLength: 10))
+    SessionView(timer: RoundTimer(rounds: 3, roundLength: 30, restLength: 10,
+                                  soundPlayer: .current, screenAwakeKeeper: .current))
         .preferredColorScheme(.dark)
 }
