@@ -20,6 +20,7 @@ struct SetupView: View {
     @AppStorage("restLength") private var restLength = 15
 
     @State private var session: RoundTimer?
+    @State private var showsSettings = false
 
     private var totalSeconds: Int {
         RoundTimer.getReadyLength + rounds * roundLength + max(rounds - 1, 0) * restLength
@@ -71,6 +72,10 @@ struct SetupView: View {
             SessionView(timer: timer)
                 .windowMinimumFrame(width: 420, height: 700)
         }
+        .sheet(isPresented: $showsSettings) {
+            SettingsView()
+                .windowMinimumFrame(width: 360, height: 280)
+        }
     }
 
     private var header: some View {
@@ -83,7 +88,7 @@ struct SetupView: View {
                 .tracking(2)
             Spacer()
             Button {
-                // TODO: Present the settings screen once it exists.
+                showsSettings = true
             } label: {
                 Image(systemName: "gearshape")
                     .font(.system(size: 24, weight: .semibold))
