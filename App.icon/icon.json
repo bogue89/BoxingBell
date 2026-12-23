@@ -1,0 +1,48 @@
+{
+  "fill" : {
+    "automatic-gradient" : "display-p3:0.98526,1.00000,0.98769,1.00000"
+  },
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "image-name" : "bell-arm.svg",
+          "name" : "bell-arm",
+          "position" : {
+            "scale" : 1.8,
+            "translation-in-points" : [
+              45,
+              26
+            ]
+          }
+        },
+        {
+          "glass" : true,
+          "image-name" : "bell-body.svg",
+          "name" : "bell-body",
+          "position" : {
+            "scale" : 1.8,
+            "translation-in-points" : [
+              36,
+              0
+            ]
+          }
+        }
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.3
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "circles" : [
+      "watchOS"
+    ],
+    "squares" : "shared"
+  }
+}

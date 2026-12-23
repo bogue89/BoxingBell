@@ -1,6 +1,6 @@
 //
 //  SettingsView.swift
-//  BoxTimer
+//  BoxingBell
 //
 
 import SwiftUI
@@ -18,7 +18,7 @@ struct SettingsView: View {
                         Label("Buy Me a Coffee", systemImage: "cup.and.saucer.fill")
                     }
                 } footer: {
-                    Text("Enjoying Box Timer? A coffee helps keep it going.")
+                    Text("Enjoying Boxing Bell? A coffee helps keep it going.")
                 }
             }
             .navigationTitle("Settings")

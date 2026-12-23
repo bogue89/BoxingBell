@@ -1,6 +1,6 @@
 //
 //  SetupView.swift
-//  BoxTimer
+//  BoxingBell
 //
 
 import SwiftUI
@@ -83,7 +83,7 @@ struct SetupView: View {
             Image(systemName: "figure.boxing")
                 .font(.system(size: 30, weight: .bold))
                 .foregroundStyle(Phase.fight.color)
-            Text("BOX TIMER")
+            Text("BOXING BELL")
                 .font(.system(size: 30, weight: .black, design: .rounded))
                 .tracking(2)
             Spacer()

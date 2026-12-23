@@ -1,6 +1,6 @@
 //
 //  RoundTimer.swift
-//  BoxTimer
+//  BoxingBell
 //
 
 import Foundation

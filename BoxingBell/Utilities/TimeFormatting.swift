@@ -1,6 +1,6 @@
 //
 //  TimeFormatting.swift
-//  BoxTimer
+//  BoxingBell
 //
 
 import Foundation

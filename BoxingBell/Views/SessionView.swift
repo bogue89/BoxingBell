@@ -1,6 +1,6 @@
 //
 //  SessionView.swift
-//  BoxTimer
+//  BoxingBell
 //
 
 import SwiftUI

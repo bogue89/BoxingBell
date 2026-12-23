@@ -1,13 +1,13 @@
 //
-//  BoxTimerApp.swift
-//  BoxTimer
+//  BoxingBellApp.swift
+//  BoxingBell
 //
 
 import SwiftUI
 import PlatformKit
 
 @main
-struct BoxTimerApp: App {
+struct BoxingBellApp: App {
     var body: some Scene {
         WindowGroup {
             SetupView(soundPlayer: .current, screenAwakeKeeper: .current)

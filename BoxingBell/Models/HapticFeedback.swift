@@ -1,6 +1,6 @@
 //
 //  HapticFeedback.swift
-//  BoxTimer
+//  BoxingBell
 //
 
 import SwiftUI

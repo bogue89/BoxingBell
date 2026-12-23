@@ -1,6 +1,6 @@
 //
 //  SettingCard.swift
-//  BoxTimer
+//  BoxingBell
 //
 
 import SwiftUI

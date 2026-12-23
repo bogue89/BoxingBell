@@ -36,14 +36,14 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		2F11B31E30B8F69500471A0B /* BoxTimer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BoxTimer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2F11B31E30B8F69500471A0B /* BoxingBell.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BoxingBell.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		2F3FC5F330B90EC30039D1B4 /* PlatformKit.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = PlatformKit.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		2F11B32030B8F69500471A0B /* BoxTimer */ = {
+		2F11B32030B8F69500471A0B /* BoxingBell */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = BoxTimer;
+			path = BoxingBell;
 			sourceTree = "<group>";
 		};
 		2F3FC5F430B90EC30039D1B4 /* PlatformKit */ = {
@@ -75,7 +75,7 @@
 		2F11B31530B8F69500471A0B = {
 			isa = PBXGroup;
 			children = (
-				2F11B32030B8F69500471A0B /* BoxTimer */,
+				2F11B32030B8F69500471A0B /* BoxingBell */,
 				2F3FC5F430B90EC30039D1B4 /* PlatformKit */,
 				2F11B31F30B8F69500471A0B /* Products */,
 			);
@@ -84,7 +84,7 @@
 		2F11B31F30B8F69500471A0B /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				2F11B31E30B8F69500471A0B /* BoxTimer.app */,
+				2F11B31E30B8F69500471A0B /* BoxingBell.app */,
 				2F3FC5F330B90EC30039D1B4 /* PlatformKit.framework */,
 			);
 			name = Products;
@@ -103,9 +103,9 @@
 /* End PBXHeadersBuildPhase section */
 
 /* Begin PBXNativeTarget section */
-		2F11B31D30B8F69500471A0B /* BoxTimer */ = {
+		2F11B31D30B8F69500471A0B /* BoxingBell */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 2F11B32B30B8F69700471A0B /* Build configuration list for PBXNativeTarget "BoxTimer" */;
+			buildConfigurationList = 2F11B32B30B8F69700471A0B /* Build configuration list for PBXNativeTarget "BoxingBell" */;
 			buildPhases = (
 				2F11B31A30B8F69500471A0B /* Sources */,
 				2F11B31B30B8F69500471A0B /* Frameworks */,
@@ -118,13 +118,13 @@
 				2F3FC5FA30B90EC30039D1B4 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				2F11B32030B8F69500471A0B /* BoxTimer */,
+				2F11B32030B8F69500471A0B /* BoxingBell */,
 			);
-			name = BoxTimer;
+			name = BoxingBell;
 			packageProductDependencies = (
 			);
-			productName = BoxTimer;
-			productReference = 2F11B31E30B8F69500471A0B /* BoxTimer.app */;
+			productName = BoxingBell;
+			productReference = 2F11B31E30B8F69500471A0B /* BoxingBell.app */;
 			productType = "com.apple.product-type.application";
 		};
 		2F3FC5F230B90EC30039D1B4 /* PlatformKit */ = {
@@ -168,7 +168,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 2F11B31930B8F69500471A0B /* Build configuration list for PBXProject "BoxTimer" */;
+			buildConfigurationList = 2F11B31930B8F69500471A0B /* Build configuration list for PBXProject "BoxingBell" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -182,7 +182,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				2F11B31D30B8F69500471A0B /* BoxTimer */,
+				2F11B31D30B8F69500471A0B /* BoxingBell */,
 				2F3FC5F230B90EC30039D1B4 /* PlatformKit */,
 			);
 		};
@@ -360,7 +360,7 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Box Timer";
+				INFOPLIST_KEY_CFBundleDisplayName = "Boxing Bell";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
@@ -378,7 +378,7 @@
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = pewpew.mx.BoxTimer;
+				PRODUCT_BUNDLE_IDENTIFIER = pewpew.mx.BoxingBell;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
@@ -406,7 +406,7 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Box Timer";
+				INFOPLIST_KEY_CFBundleDisplayName = "Boxing Bell";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
@@ -424,7 +424,7 @@
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = pewpew.mx.BoxTimer;
+				PRODUCT_BUNDLE_IDENTIFIER = pewpew.mx.BoxingBell;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
@@ -534,7 +534,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		2F11B31930B8F69500471A0B /* Build configuration list for PBXProject "BoxTimer" */ = {
+		2F11B31930B8F69500471A0B /* Build configuration list for PBXProject "BoxingBell" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				2F11B32930B8F69700471A0B /* Debug */,
@@ -543,7 +543,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		2F11B32B30B8F69700471A0B /* Build configuration list for PBXNativeTarget "BoxTimer" */ = {
+		2F11B32B30B8F69700471A0B /* Build configuration list for PBXNativeTarget "BoxingBell" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				2F11B32C30B8F69700471A0B /* Debug */,
